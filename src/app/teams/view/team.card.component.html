@@ -1,0 +1,32 @@
+<section class="team-card">
+  <div [appCard]="featureTeam">
+    <header class="team-header">
+      <div>{{ team.name }}</div>
+      <div>{{ team.owner }}</div>
+      <div>
+        <span class="money">Budget: {{ team.money }}</span>
+      </div>
+      <div>
+        <span class="money">Value: </span>
+      </div>
+    </header>
+    <hr class="border" />
+    <team-player-card [player]="team.qb" position="QB" />
+    <team-player-card [player]="team.rb1" position="RB" />
+    <team-player-card [player]="team.rb2" position="RB" />
+    <team-player-card [player]="team.wr1" position="WR" />
+    <team-player-card [player]="team.wr2" position="WR" />
+    <team-player-card [player]="team.flex" position="Flex" />
+    <team-player-card [player]="team.op" position="OP" />
+    <team-player-card [player]="team.te" position="TE" />
+    <team-player-card [player]="team.k" position="K" />
+    <team-player-card [player]="team.dst" position="DST" />
+    <br />
+    <team-player-card [player]="getBenchPlayer(0)" position="Bench" />
+    <team-player-card [player]="getBenchPlayer(1)" position="Bench" />
+    <team-player-card [player]="getBenchPlayer(2)" position="Bench" />
+    <team-player-card [player]="getBenchPlayer(3)" position="Bench" />
+    <team-player-card [player]="getBenchPlayer(4)" position="Bench" />
+    <team-player-card [player]="getBenchPlayer(5)" position="Bench" />
+  </div>
+</section>

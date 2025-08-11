@@ -1,0 +1,7 @@
+<div class="player" [ngClass]="player.position" [appCard]="featurePlayer">
+  <div class="name">{{ player.name }}</div>
+  <div class="team">{{ player.team }}</div>
+  <div class="position">{{ player.position }}</div>
+  <div class="bye">{{ player.byeWeek }}</div>
+  <div class="value">{{ player.projPoints }} - {{ getPointsAboveReplacement() }}</div>
+</div>

@@ -1,0 +1,11 @@
+<nav class="navbar">
+  @if (isAuth()) {
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+    <a routerLink="/draft" routerLinkActive="active">Draft</a>
+    <a routerLink="/logout">Log Out</a>
+  }
+  @else {
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+    <a routerLink="/login" routerLinkActive="active">Log In</a>
+  }
+</nav>

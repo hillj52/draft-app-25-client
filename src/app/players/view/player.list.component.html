@@ -1,0 +1,10 @@
+<section class="player-list">
+  <header class="header">
+    <span>{{ position }}</span>
+  </header>
+  <div class="players">
+    @for (player of players | playerSearch; track player.id; let i = $index) {
+      {{ i + 1 }}<player-card [player]="player" />
+    }
+  </div>
+</section>

@@ -1,0 +1,6 @@
+<section>
+  <player-search-bar />
+  @for (position of getPositions(); track position) {
+    <player-list [position]="position" [players]="getPlayersForPosition(position)"/>
+  }
+</section>

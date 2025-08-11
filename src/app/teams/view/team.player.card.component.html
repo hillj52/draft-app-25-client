@@ -1,0 +1,15 @@
+
+<div>
+  <div>
+    <span class="position">{{ position }}</span>
+    <span class="name">{{ player ? player.name : '' }}</span>
+    @if (player && position === 'Bench') {
+      <span> - {{ player.position }}</span>
+    }
+  </div>
+  <div>
+    <span class="team">{{ player ? player.team : '' }}</span>
+    <span class="bye-week">{{ player ? player.byeWeek : '' }}</span>
+    <span class="price">{{ getPriceString() }}</span>
+  </div>
+</div>
