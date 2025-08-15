@@ -1,29 +1,29 @@
 import { Component, Input } from '@angular/core';
 import { Player } from '../../models/player';
-import { CardDirective } from '../../UI/card.directive';
 import { CommonModule } from '@angular/common';
-import { Position } from '../../models/position';
-import { PlayerValueService } from '../../draft/biz/player.value.service';
+import { InflationService } from '../../draft/biz/inflation.service';
+import { FeaturedPlayerService } from '../biz/featured.player.service';
 
 @Component({
   selector: 'player-card',
   templateUrl: './player.card.component.html',
   styleUrls: ['./player.card.component.css'],
   standalone: true,
-  imports: [CardDirective, CommonModule],
+  imports: [CommonModule],
 })
 export class PlayerCardComponent {
   @Input({ required: true }) player!: Player;
 
-  constructor(private _playerValueService: PlayerValueService) {}
-
-  public getPointsAboveReplacement() {
-    return this._playerValueService.getPointsAboveReplacementForPlayer(
-      this.player.id
-    );
-  }
+  constructor(
+    private _inflationService: InflationService,
+    private _featuredPlayerService: FeaturedPlayerService,
+  ) {}
 
   public featurePlayer(): void {
-    console.log('Feature Player!');
+    this._featuredPlayerService.setFeaturedPlayer(this.player);
+  }
+
+  public getMaxBid(): string {
+    return (this._inflationService.inflation() * this.player.value).toFixed(2);
   }
 }

@@ -1,7 +1,7 @@
 import { Player } from './player';
 
 export interface Team {
-  id: string;
+  id: number;
   owner: string;
   name: string;
   money: number;

@@ -1,7 +1,7 @@
-<div class="player" [ngClass]="player.position" [appCard]="featurePlayer">
+<div class="player card" [ngClass]="player.position" (click)="featurePlayer()">
   <div class="name">{{ player.name }}</div>
   <div class="team">{{ player.team }}</div>
   <div class="position">{{ player.position }}</div>
   <div class="bye">{{ player.byeWeek }}</div>
-  <div class="value">{{ player.projPoints }} - {{ getPointsAboveReplacement() }}</div>
+  <div class="price">Value: {{ player.value }} Max Bid: {{ getMaxBid() }}</div>
 </div>

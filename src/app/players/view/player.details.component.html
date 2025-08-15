@@ -1,0 +1,41 @@
+<modal [title]="getModalTitle()" (close)="close()" (submit)="submit()" [showSubmit]="true">
+  <hr />
+  <form class="draft">
+    <main>
+      <section class="info">
+        <div [ngClass]="{ 'drafted': getDrafted() == 'Drafted', 'available': getDrafted() == 'Available'  }">
+          {{ getDrafted() }}
+        </div>
+        <div class="left">
+          <div class="price">
+            {{ getPrice() }}
+          </div>
+        </div>
+      </section>
+      <hr />
+      <section class="form">
+        <div>
+          <label htmlFor="cost" >Cost</label>
+          <input id="cost" name="cost" type="number" autofocus [(ngModel)]="cost" />
+        </div> 
+        <div>
+          <label htmlFor="team">Team</label>
+          <select id="team" name="team" [(ngModel)]="teamId">
+              <option value="0">--</option>
+            @for (team of getTeamDropdownValues(); track team.id) {
+              <option [value]="team.id">{{ team.displayText }}</option>
+            }
+          </select>
+        </div>
+        <div>
+          <label htmlFor="position">Position</label>
+          <select id="position" name="position" [(ngModel)]="position">
+            @for (position of getTeamPositionDropdownValues(); track position.id) {
+              <option [value]="position.id">{{ position.displayText }}</option>
+            }
+          </select>
+        </div>
+      </section>
+    </main>
+  </form>
+</modal>

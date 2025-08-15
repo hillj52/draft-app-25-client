@@ -1,15 +1,15 @@
 <section>
   <span>
-    Total Money Remaining: Not yet Implemnted!
-    Total Value Remaining: Not yet Implemnted!
+    Total Money Remaining: {{ getMoneyRemaining() }}
+    Total Value Remaining: {{ getValueRemaining() }}
+    Inflation: {{ getInflation() }}
   </span>
   <div>
     @for (team of getTeams(); track team.id) {
       <team-card [team]="team"/>
     }
   </div>
-  {{ getTest().QB }}
-  {{ getTest().RB }}
-  {{ getTest().WR }}
-  {{ getTest().TE }}
 </section>
+@if (getFeaturedTeam()) {
+  <team-details />
+}

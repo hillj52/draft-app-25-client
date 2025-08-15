@@ -4,3 +4,6 @@
     <player-list [position]="position" [players]="getPlayersForPosition(position)"/>
   }
 </section>
+@if (getFeaturedPlayer()) {
+  <player-details />
+}

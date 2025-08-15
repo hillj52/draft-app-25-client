@@ -1,5 +1,5 @@
 <section class="team-card">
-  <div [appCard]="featureTeam">
+  <div class="card" (click)="featureTeam()">
     <header class="team-header">
       <div>{{ team.name }}</div>
       <div>{{ team.owner }}</div>
@@ -7,7 +7,7 @@
         <span class="money">Budget: {{ team.money }}</span>
       </div>
       <div>
-        <span class="money">Value: </span>
+        <span class="money">Value: {{ getTeamValue() }}</span>
       </div>
     </header>
     <hr class="border" />

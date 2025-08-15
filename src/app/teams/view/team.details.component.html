@@ -1,0 +1,35 @@
+<modal [title]="getModalTitle()" (close)="close()" [showSubmit]="false">
+  <main>
+    <hr />
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th>Position</th>
+            <th>Player</th>
+            <th>Team</th>
+            <th>Value</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(row of getTableData(); track row.name;) {
+            <tr>
+              <td>{{ row.position }}</td>
+              <td>{{ row.name }}</td>
+              <td>{{ row.team }}</td>
+              <td>{{ row.value }}</td>
+              <td>{{ row.price }}</td>
+              <td>
+                @if (row.action) {
+                  <button class="primary" (click)="deleteDraftRecord(row.id, row.position, row.price)">Delete</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </main>
+</modal>

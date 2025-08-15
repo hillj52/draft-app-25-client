@@ -6,7 +6,7 @@ export interface Player {
   team: string;
   position: Position;
   price?: number;
-  value?: number;
+  value: number;
   byeWeek: number;
   drafted: boolean;
   projPoints: number;
